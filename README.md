@@ -11,7 +11,7 @@ Three.js + WebGL で描画する、タップひとつで遊べる横スクロー
 - **やり込み**：パイロットレベル（最大 Lv80）、42 スキルのツリー、装備枠、HULL（耐久）、シナジー、スキン、9 つの隠し要素
 - **3D モデル**（glTF）と、プレイに合わせて変化する **手続き合成の BGM**
 
-[![Play](https://img.shields.io/badge/play-online-00e8ff?style=flat-square)](https://junia2009.github.io/hover-dodge/) ![Version](https://img.shields.io/badge/version-3.6.7-aa44ff?style=flat-square)
+[![Play](https://img.shields.io/badge/play-online-00e8ff?style=flat-square)](https://junia2009.github.io/hover-dodge/) ![Version](https://img.shields.io/badge/version-3.6.8-aa44ff?style=flat-square)
 
 ---
 
@@ -439,6 +439,8 @@ npx serve .
 hover-dodge/
 ├── index.html       ← ゲーム本体（HTML + CSS + JS 全部入り）
 ├── sw.js            ← Service Worker（オフラインキャッシュ）
+├── og.jpg           ← SNS 共有用の画像（1200×630、タイトル画面）
+├── sitemap.xml      ← 検索エンジン向けのサイトマップ
 ├── manifest.json    ← PWA マニフェスト
 ├── icon.svg         ← ベクターアイコン（manifest の primary）
 ├── icon-180.png     ← iOS apple-touch-icon (180x180)
@@ -487,6 +489,7 @@ hover-dodge/
 
 | Version | 内容 |
 | :---: | --- |
+| **3.6.8**  | 検索・共有向けの情報：タイトルに「ホバードッジ」と説明を追加、meta description・canonical・OGP（`og.jpg`）・構造化データ（VideoGame）・`sitemap.xml`、Google Search Console の所有権確認タグ |
 | **3.6.7**  | 録画用モード `?rec`（紹介動画の素材撮り用）：カットシーンの台詞欄・SKIP・カーソルを隠し、第一章の序章を一定テンポ（1.2 秒＋0.04 秒×文字数）で自動送り。アクセス解析にも送らない |
 | **3.6.6**  | アクセス解析の記録名を日本語＋絵文字に（🎮 ゲームを開いた／🚀 出撃：第一章／⭐ 初撃破：STYX（第一章）／🏆 クリア／💥 撃墜：最終章 PHASE 3）。ページ表示は 1 行にまとめる |
 | **3.6.5**  | アクセス解析を有効化（GoatCounter のサイトコード `hover-dodge`） |
