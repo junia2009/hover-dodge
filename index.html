@@ -1167,6 +1167,9 @@ button { font-family: var(--f-ui) }
   transition: opacity var(--xd, .6s) ease-in-out; }
 #xfade.on { opacity: 1; }
 #story.on { display: block; }
+/* ?rec (recording for promo videos): no dialogue box, no SKIP, no cursor — captions go in at edit time */
+html.rec #story .story-box, html.rec .story-skip { visibility: hidden !important; }
+html.rec, html.rec * { cursor: none !important; }
 #story .story-box { transition: opacity .4s; }
 #story.cine .story-box { opacity: 0; pointer-events: none; }
 .story-title { position: absolute; left: 0; right: 0; top: 34%; text-align: center; pointer-events: none;
@@ -2400,13 +2403,17 @@ import { GLTFLoader }      from 'three/addons/loaders/GLTFLoader.js';
 
 // Single source of truth for the version: shown on the title / portrait
 // screens and passed to the service worker, which names its cache after it.
-const VERSION = '3.6.6';
+const VERSION = '3.6.7';
 
 // ── Access analytics: GoatCounter (no cookies, no personal data). The page view is counted when
 // count.js loads; track() sends game events (run start, boss down, chapter clear, game over).
 // Empty GC_CODE = analytics off. Local / test hosts are never counted.
+// ?rec = recording mode for promo videos: hides the dialogue box / SKIP / cursor, auto-advances
+// the chapter-1 prologue at a fixed pace, and is never counted by analytics.
+const REC = new URLSearchParams(location.search).has('rec');
+if (REC) document.documentElement.classList.add('rec');
 const GC_CODE = 'hover-dodge';
-if (GC_CODE && location.protocol === 'https:' && !/^(localhost|127\.|game\.local)/.test(location.hostname)) {
+if (GC_CODE && !REC && location.protocol === 'https:' && !/^(localhost|127\.|game\.local)/.test(location.hostname)) {
   // one tidy row for every way the page is opened (/, /index.html, ?query…)
   window.goatcounter = { path: () => '🎮 ゲームを開いた' };
   const s = document.createElement('script');
@@ -7664,6 +7671,7 @@ const Prologue = (() => {
   const elName = document.getElementById('story-name'), elText = document.getElementById('story-text'), elFace = document.getElementById('story-face');
   let active = false, pi = 0, li = 0, shown = 0, t = 0, fade = 0, onDone = null, shake = 0;
   let ignited = false, cine = false, ct = 0, liftSaid = false, glintSaid = false, flashed = false;
+  let recT = 0, recLine = -1;                         // ?rec: seconds the current line has been up
   function setIgnition(on) {
     ignited = on;
     if (!on) setRevive(0);
@@ -7741,7 +7749,7 @@ const Prologue = (() => {
   }
   function play(cb) {
     Music.setTheme(1);
-    active = true; onDone = cb; pi = 0; li = 0; t = 0; fade = 1;
+    active = true; onDone = cb; pi = 0; li = 0; t = 0; fade = 1; recLine = -1;
     cine = false; el.classList.remove('cine'); setIgnition(false); glint.material.opacity = 0;
     oldShip.rotation.set(0.12, 0.35, 0.16);
     gstate = 'story';
@@ -7753,6 +7761,12 @@ const Prologue = (() => {
   function update(realDt) {
     const s = realDt / 60;
     t += s;
+    if (REC && active && !cine) {                     // ?rec: same pace every take (1.2 s + 0.04 s per character)
+      const key = pi * 100 + li;
+      if (key !== recLine) { recLine = key; recT = 0; }
+      recT += s;
+      if (recT >= 1.2 + 0.04 * (elText._full || '').length) { shown = elText._full.length; advance(); }
+    }
     if (shown < (elText._full || '').length) {
       const prev = shown;
       shown = Math.min(elText._full.length, shown + s * 26);
