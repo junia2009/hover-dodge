@@ -11,7 +11,7 @@ Three.js + WebGL で描画する、タップひとつで遊べる横スクロー
 - **やり込み**：パイロットレベル（最大 Lv80）、42 スキルのツリー、装備枠、HULL（耐久）、シナジー、スキン、9 つの隠し要素
 - **3D モデル**（glTF）と、プレイに合わせて変化する **手続き合成の BGM**
 
-[![Play](https://img.shields.io/badge/play-online-00e8ff?style=flat-square)](https://junia2009.github.io/hover-dodge/) ![Version](https://img.shields.io/badge/version-3.6.6-aa44ff?style=flat-square)
+[![Play](https://img.shields.io/badge/play-online-00e8ff?style=flat-square)](https://junia2009.github.io/hover-dodge/) ![Version](https://img.shields.io/badge/version-3.6.7-aa44ff?style=flat-square)
 
 ---
 
@@ -431,6 +431,8 @@ npx serve .
 
 > ⚠️ Service Worker は `file://` プロトコルでは動きません。動作確認は必ず HTTP 経由で。
 
+**録画用モード**：URL に `?rec` を付ける（例 `http://localhost:8080/?rec`）と、紹介動画の素材撮り向けになる。カットシーンの台詞欄・SKIP ボタン・マウスカーソルを隠し、第一章の序章（LOG → 序章 ▶）を一定のテンポで自動送りする（途中でクリックすると台詞が進むので触らない）。アクセス解析には送らない。
+
 ### ファイル構成
 
 ```
@@ -485,6 +487,7 @@ hover-dodge/
 
 | Version | 内容 |
 | :---: | --- |
+| **3.6.7**  | 録画用モード `?rec`（紹介動画の素材撮り用）：カットシーンの台詞欄・SKIP・カーソルを隠し、第一章の序章を一定テンポ（1.2 秒＋0.04 秒×文字数）で自動送り。アクセス解析にも送らない |
 | **3.6.6**  | アクセス解析の記録名を日本語＋絵文字に（🎮 ゲームを開いた／🚀 出撃：第一章／⭐ 初撃破：STYX（第一章）／🏆 クリア／💥 撃墜：最終章 PHASE 3）。ページ表示は 1 行にまとめる |
 | **3.6.5**  | アクセス解析を有効化（GoatCounter のサイトコード `hover-dodge`） |
 | **3.6.4**  | アクセス解析の仕組みを追加（GoatCounter・Cookie なし、`GC_CODE` を設定するまでは無効）：ページ表示に加えて、出撃・ボス撃破（初撃破かどうか）・章クリア・撃墜（章とフェーズ）をイベントとして記録 |
