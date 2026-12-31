@@ -877,7 +877,7 @@ button { font-family: var(--f-ui) }
   letter-spacing: calc(5 * var(--px));
   color: rgba(220, 200, 255, 0.85);
 }
-.t-start { margin-top: calc(26 * var(--px)); }
+.launch-row { display:flex; align-items:center; justify-content:center; gap:calc(10 * var(--px)); margin-top: calc(26 * var(--px)); }
 .t-menu { margin-top: calc(14 * var(--px)); display: flex; gap: calc(8 * var(--px)); }
 .t-foot {
   position: absolute; left: 0; right: 0; bottom: calc(14 * var(--px));
@@ -977,6 +977,8 @@ button { font-family: var(--f-ui) }
 .r-grid > div + div { border-left: 1px solid rgba(160, 200, 255, 0.1); }
 .r-grid b { display: block; margin-top: calc(5 * var(--px)); font: 700 calc(16 * var(--px))/1 var(--f-disp); color: var(--c-ink); }
 .r-grid .xp b { color: #9dffc4; text-shadow: 0 0 calc(8 * var(--px)) rgba(120, 255, 180, 0.5); }
+.btn.checkpoint { flex-direction:column; gap:0; color:#94fff2; box-shadow:inset 0 0 0 1px #42ecdf; background:#06353f; font-size:calc(12 * var(--px)); }
+.btn.checkpoint small { display:block; margin-top:calc(4 * var(--px)); letter-spacing:calc(1 * var(--px)); }
 .r-actions { margin-top: calc(18 * var(--px)); display: flex; gap: calc(10 * var(--px)); align-items: center; }
 
 /* Pause */
@@ -1086,6 +1088,7 @@ button { font-family: var(--f-ui) }
 .boss-bar.rage .bb-hp i { animation: rage .5s steps(2) infinite; }
 @keyframes rage { 50% { filter: brightness(1.8); } }
 .bb-cannon { margin-top: calc(5 * var(--px)); font: 700 calc(8 * var(--px))/1 var(--f-disp); letter-spacing: calc(2 * var(--px)); color: #7ff6ff; }
+.bb-cannon #bb-guide { margin:0; letter-spacing:0; font:700 calc(11 * var(--px)) var(--f-ui); }
 .bb-cannon span { margin-left: calc(4 * var(--px)); letter-spacing: calc(3 * var(--px)); font-size: calc(10 * var(--px)); text-shadow: 0 0 calc(6 * var(--px)) #7ff6ff; }
 .comm.styx .comm-name { color: #ff6a7c; }
 .comm.acheron .comm-name { color: #c2a6ff; }
@@ -1271,7 +1274,7 @@ html.rec, html.rec * { cursor: none !important; }
 .t-mode:not([hidden]) + .t-chapter { margin-top: calc(8 * var(--px)); }
 .t-mode:not([hidden]) + .t-chapter button { padding-top: calc(5 * var(--px)); padding-bottom: calc(5 * var(--px)); }
 .t-chapter button[hidden] { display: none; }
-.t-chapter + .t-start { margin-top: calc(12 * var(--px)); }
+.t-chapter + .launch-row { margin-top: calc(12 * var(--px)); }
 .t-modes {
   margin-top: calc(8 * var(--px)); min-height: calc(10 * var(--px));
   font: 700 calc(9 * var(--px))/1 var(--f-ui); letter-spacing: calc(3 * var(--px));
@@ -2121,11 +2124,12 @@ body.skin-open #title-screen { opacity: 0; visibility: hidden; }
 
     <section class="howto-sec">
       <h3>BOSS</h3>
-      <p>飛行 120 秒で <b>STYX</b>、240 秒で <b>ACHERON</b> ——海賊団バイデントの二本の穂先が現れる。</p>
+      <p>飛行 60 秒で <b>STYX</b>、150 秒以降に <b>ACHERON</b> ——海賊団バイデントの二本の穂先が現れる。</p>
       <ul>
         <li><b>エネルギーコア</b>（水色の結晶）を 3 つ集めると主砲 <b>AEGIS CANNON</b> が自動発射</li>
         <li>ピンクの <b>大型弾</b> は PULSE で跳ね返せる。当てると大ダメージ</li>
         <li>射撃スキルの弾もボスに当たる</li>
+        <li>第1章は耐久＋2。STYX 撃破で全回復。通常プレイではボス到達時と STYX 撃破時に自動保存。CONTINUE で再開、記録は再開から計測。RETRY / START は章の最初から</li>
         <li>点滅する帯は <b>レーザーの予告</b>。光る前に帯の外へ</li>
       </ul>
     </section>
@@ -2304,7 +2308,7 @@ body.skin-open #title-screen { opacity: 0; visibility: hidden; }
       <div class="boss-bar" id="boss-bar">
         <div class="bb-top"><b id="bb-name">STYX</b><span id="bb-title"></span></div>
         <div class="bb-hp"><i id="bb-fill"></i></div>
-        <div class="bb-cannon">AEGIS CANNON <span id="bb-pips">◇◇◇</span></div>
+        <div class="bb-cannon"><span id="bb-guide">AEGIS CANNON</span> <span id="bb-pips">◇◇◇</span></div>
       </div>
       <div class="comm" id="comm"><div class="comm-face" id="comm-face"></div><div class="comm-body"><div class="comm-name" id="comm-name"></div><div class="comm-text" id="comm-text"></div></div></div>
       <div class="hud-banner" id="hud-banner">
@@ -2334,7 +2338,10 @@ body.skin-open #title-screen { opacity: 0; visibility: hidden; }
           <button type="button" data-ch="3" hidden>CHAPTER Ⅲ<small>HYPNOS</small></button>
           <button type="button" data-ch="4" hidden>CHAPTER Ⅳ<small>NYX</small></button>
         </div>
-        <button class="btn-primary t-start" id="start-btn" type="button">START<kbd>SPACE</kbd></button>
+        <div class="launch-row">
+          <button class="btn-primary t-start" id="start-btn" type="button">START<kbd>SPACE</kbd></button>
+          <button class="btn checkpoint" id="continue-title" type="button" hidden></button>
+        </div>
         <div class="t-modes" id="t-modes"></div>
         <div class="t-menu">
           <button class="btn" id="t-howto-btn" type="button">HOW TO PLAY</button>
@@ -2383,6 +2390,7 @@ body.skin-open #title-screen { opacity: 0; visibility: hidden; }
           </div>
         </div>
         <div class="r-actions">
+          <button class="btn checkpoint" id="continue-result" type="button" hidden></button>
           <button class="btn-primary" id="retry-btn" type="button">RETRY<kbd>SPACE</kbd></button>
           <button class="btn" id="title-btn" type="button">TITLE<kbd>ESC</kbd></button>
         </div>
@@ -2426,7 +2434,7 @@ import { GLTFLoader }      from 'three/addons/loaders/GLTFLoader.js';
 
 // Single source of truth for the version: shown on the title / portrait
 // screens and passed to the service worker, which names its cache after it.
-const VERSION = '3.6.8';
+const VERSION = '3.7.0';
 
 // ── Access analytics: GoatCounter (no cookies, no personal data). The page view is counted when
 // count.js loads; track() sends game events (run start, boss down, chapter clear, game over).
@@ -2451,7 +2459,7 @@ function track(path, title) {
 
 // ── 3D models (glTF). The ship, Ray and PALLAS are waited for (briefly) before
 // the scene is built; the flagships stream in the background — they are
-// first needed 120 s into a run. Any model that fails to load falls back to
+// first needed 60 s into a run. Any model that fails to load falls back to
 // the procedural build, so the game always runs.
 const MODELS = {};
 const gltfLoader = new GLTFLoader();
@@ -3480,6 +3488,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (anyModalOpen()) return;              // modal handlers own ESC while open
+  if (e.code === 'KeyC' && !e.repeat && !e.ctrlKey && !e.metaKey) resumeCheckpoint();
   if (e.code === 'Space' || e.code === 'Enter') {
     e.preventDefault();
     if (!spaceDown) {
@@ -3509,6 +3518,7 @@ const pulseSub   = document.getElementById('pulse-sub');
 onTap(pulseBtn, firePulse);
 
 const startBtn = document.getElementById('start-btn');
+for (const id of ['continue-result', 'continue-title']) onTap(document.getElementById(id), resumeCheckpoint);
 onTap(startBtn, () => { if (gstate === 'menu') { ui.confirm(); requestStart(); } });
 onTap(document.getElementById('retry-btn'), () => { if (gstate === 'dead' && deadCooldown <= 0) { ui.confirm(); startGame(); } });
 onTap(document.getElementById('title-btn'), () => { if (gstate === 'dead' && deadCooldown <= 0) { ui.back(); gotoMenu(); } });
@@ -5121,7 +5131,19 @@ function getPhase(s) {
 // numbers ease in from the previous phase over PHASE_BLEND seconds.
 const PHASE_STARTS = [0, 20, 50, 100];
 const PHASE_BLEND = 8;
+// Chapter-specific limits leave the finale and endless mode on the original curve.
+const FLIGHT_LIMITS = {
+  1: { speed: 6, gap: 150, spacing: 230, seeker: 0.15, interval: 108, bossTempo: 1 },
+  2: { speed: 7, gap: 130, spacing: 215, seeker: 0.24, interval: 84, bossTempo: 1.15 },
+  3: { speed: 8.5, gap: 115, spacing: 200, seeker: 0.31, interval: 72, bossTempo: 1.08 }
+};
 function phaseCfg(s) {
+  const cfg = blendedPhase(s), limit = FLIGHT_LIMITS[chapter];
+  if (!limit) return cfg;
+  return { ...cfg, gapMin: Math.max(cfg.gapMin, limit.gap),
+    spdCap: Math.min(cfg.spdCap, limit.speed), seekerProb: Math.min(cfg.seekerProb, limit.seeker) };
+}
+function blendedPhase(s) {
   const p = getPhase(s), cur = PHASE_CONFIG[p];
   if (p === 0) return cur;
   const t = Math.min(1, (s - PHASE_STARTS[p]) / PHASE_BLEND);
@@ -5134,7 +5156,7 @@ function phaseCfg(s) {
     name: cur.name,
   };
 }
-const wallSpacing = s => Math.max(190, 265 - s * 0.4);
+const wallSpacing = s => Math.max(FLIGHT_LIMITS[chapter]?.spacing ?? 190, 265 - s * 0.4);
 
 // ── Time ──────────────────────────────────────────────────────────────────────
 // dtScale: 1.0 == one 60Hz frame. Capped to avoid huge jumps after tab-resume.
@@ -5438,7 +5460,7 @@ const P = { x: 150, y: VH/2, vx: 0, vy: 0, bankAngle: 0, r: 6, inv: 0, ghost: 0,
 let hullMax = 1, repairT = 0, lifeBefore = 0;
 function calcHullMax() {
   if (hardcoreRun) return 1;
-  return baseHullAt(pilotLevel()) + rank('hull_plating') + (hasSkill('nano_frame') ? 1 : 0) + (hasSkill('titan_frame') ? 2 : 0);
+  return baseHullAt(pilotLevel()) + (chapter === 1 ? 2 : 0) + rank('hull_plating') + (hasSkill('nano_frame') ? 1 : 0) + (hasSkill('titan_frame') ? 2 : 0);
 }
 const adrenalOn = () => hasSkill('adrenaline') && P.hp === 1 && hullMax > 1;
 let walls = [], enemies = [], sparks = [], bullets = [];
@@ -5476,7 +5498,8 @@ function addWall(startX) {
   const margin = 55;
   const gap = Math.max(cfg.gapMin, cfg.gapBase - score * 0.18);
   const frames = Math.max(1, (wallSpacing(score) - WALL_W - 2 * P.r) / Math.max(spd, 3));
-  const reach = (humanClimb(Math.floor(frames)) + (gap - 2 * P.r) * 0.75) * WALL_FAIRNESS;
+  const reachable = (humanClimb(Math.floor(frames)) + (gap - 2 * P.r) * 0.75) * WALL_FAIRNESS;
+  const reach = chapter === 1 ? Math.min(95, reachable) : reachable;
   const lo = Math.max(margin + gap / 2, lastGapCentre - reach);
   const hi = Math.min(VH - margin - gap / 2, lastGapCentre + reach);
   const centre = lo + Math.random() * Math.max(0, hi - lo);
@@ -5503,7 +5526,7 @@ function addEnemy() {
     enemies.push({
       x: VW+15, y, vx: -(spd+0.5), vy: 0, r: 5, type: 's',
       pulse: 0, facing: Math.PI, spin: 0,
-      life: 540,                    // ~9s lifespan to prevent infinite stalking
+      life: chapter === 1 ? 300 : 540,                    // ~9s lifespan to prevent infinite stalking
     });
   } else {
     enemies.push({
@@ -5617,6 +5640,29 @@ function sunBreak(w) {
   pushBonus(P.x, P.y - 22, `BREAK +${Math.round(runXP - xp0)} XP`, '#ffb066');
   sfx.near(true); vibrate(15);
 }
+// Only the encounter clock advances on continue. Score, XP and records start at zero.
+let encounterOffset = 0;
+const checkpointNames = ['', 'STYX', '後半から', 'ACHERON'];
+let checkpoint = Number(localStorage.getItem('hd_bident_cp')) || 0;
+if (![1, 2, 3].includes(checkpoint)) checkpoint = 0;
+function saveCheckpoint(step) {
+  if (chapter !== 1 || hardcoreRun || (step && step <= checkpoint)) return;
+  checkpoint = step;
+  localStorage.setItem('hd_bident_cp', String(step));
+}
+function canContinue() {
+  return chapter === 1 && !secOpts.hardcore && !!checkpointNames[checkpoint];
+}
+function refreshContinue(id) {
+  const el = document.getElementById(id);
+  el.hidden = !canContinue() || (id === 'continue-result' && !!runClear);
+  if (!el.hidden) el.innerHTML = 'CONTINUE<small>' + checkpointNames[checkpoint] + ' · C</small>';
+}
+function resumeCheckpoint() {
+  if (!canContinue() || anyModalOpen() || !(gstate === 'menu' || (gstate === 'dead' && !runClear && deadCooldown <= 0))) return;
+  ui.confirm();
+  startGame({ checkpoint });
+}
 function startGame(opts = {}) {
   loadProgression();           // refresh equipped skills from shop
   track(`🚀 出撃：${chKey(chapter)}`, 'プレイを始めた');
@@ -5650,7 +5696,10 @@ function startGame(opts = {}) {
   bonusPopups = [];
   clearWorld();
   lastGapCentre = VH / 2;
-  for (let i = 0; i < 4; i++) addWall(VW + i*265);
+  const step = opts.checkpoint && canContinue() ? checkpoint : 0;
+  // The post-STYX checkpoint gives a 45-second approach to ACHERON.
+  encounterOffset = [0, BOSS_AT[0], BOSS_AT[1] - 45, BOSS_AT[1]][step];
+  if (!step || step === 2) for (let i = 0; i < 4; i++) addWall(VW + i*265);
   timeScale = 1; runBestPhase = 0; wasRecord = false; prevHiScore = hiScore;
   trailPrimed = false;
   hudBest.classList.remove('beaten');
@@ -5663,7 +5712,7 @@ function startGame(opts = {}) {
   secretRunStart();
   storyRunBegin();
   Story.onRunStart();
-  bossNext = 0;
+  bossNext = step >= 2 ? 1 : 0;
   introT = 0;
   if (opts.intro) {              // fly in from the left edge, as if arriving from the prologue sky
     introT = 75; P.x = -40; P.y = VH / 2 - 60; P.inv = 150;
@@ -5783,6 +5832,7 @@ function die() {
     return;
   }
   gstate = 'dead';
+  if (boss) track(`💥 ボス戦敗北：${boss.def.name}`);
   track(`💥 撃墜：${chKey(chapter)} PHASE ${curPhase + 1}`, 'ここでやられた');
   deadCooldown = 55;        // real-time frames: let the slow-mo explosion play
   timeScale = 0.18;
@@ -6196,7 +6246,7 @@ function update(dt) {
   if (boss) {
     enemySpawnTimer = 90;                 // the flagship provides the enemies
   } else if (cfg.spawnBase < 9999) {
-    const eInterval = Math.max(60, cfg.spawnBase - score*0.6);
+    const eInterval = Math.max(FLIGHT_LIMITS[chapter]?.interval ?? 60, cfg.spawnBase - score*0.6);
     enemySpawnTimer -= dt;
     if (enemySpawnTimer <= 0) {
       addEnemy();
@@ -6216,13 +6266,21 @@ function update(dt) {
       while (df < -Math.PI) df += Math.PI*2;
       // Capped turn rate — sharp player movement can shake the seeker off.
       // Lowered from 0.045 in v1.0.22 to give the player more room to dodge.
-      const turnRate = 0.038;
+      const turnRate = chapter === 1 ? 0.028 : 0.038;
       e.facing += Math.max(-turnRate, Math.min(turnRate, df * 0.5)) * dt;
       // Velocity clamped below player flap potential (cap 4.5 -> 4.0 in v1.0.22)
       const seekerSpd = Math.min(spd * 0.80 + 0.3, 4.0);
       e.vx = Math.cos(e.facing) * seekerSpd;
       e.vy = Math.sin(e.facing) * seekerSpd;
       e.pulse += 0.08 * dt;
+    }
+    if (e.practice && !e.reflected) {
+      e.y = P.y;
+      if (e.x <= P.x + 110) {
+        e.vx = 0;
+        if (!e.ready) { e.ready = true; pulseCooldown = 0; }
+        if (boss && boss.lessonT > 265) { e.reflected = true; e.assisted = true; sfx.reflect(); }
+      }
     }
     if (e.type === 'p' && e.reflected && boss) {
       const a = Math.atan2(boss.y - e.y, boss.x - 80 - e.x);
@@ -6269,6 +6327,10 @@ function update(dt) {
   const pullR = [0, 90, 140][rank('magnet')];
   for (const o of orbs) {
     o.x += (o.core ? o.vx : -spd) * dt; o.t += 0.08 * dt;
+    if (o.training && boss && boss.sent >= 4 && o.x < P.x + 145) {
+      o.y += (P.y - o.y) * Math.min(1, dt * 0.24);
+      if (o.x < P.x + 30) o.y = P.y;
+    }
     const dx = P.x - o.x, dy = P.y - o.y, d = Math.hypot(dx, dy);
     if (pullR && d < pullR) {
       const k = Math.min(1, (3 + (1 - d / pullR) * 9) * dt / Math.max(d, 1));
@@ -6279,7 +6341,7 @@ function update(dt) {
       if (!healHull(1, 'REPAIR KIT')) { addRunXP(10); pushBonus(o.x, o.y - 10, '+10 XP', '#ffc0a0'); sfx.orb(false); }
       continue;
     }
-    if (o.core && d < P.r + 14) {
+    if (o.core && d < P.r + (chapter === 1 ? 32 : 14)) {
       o.got = true;
       if (boss && boss.state === 'fight') boss.charge = Math.min(3, boss.charge + 1);
       pushBonus(o.x, o.y - 12, `CORE ${boss ? boss.charge : 0}/3`, '#7ff6ff');
@@ -6667,6 +6729,7 @@ const CH_TAG = { 1: '宇宙海賊団バイデントを追え', 2: '冥王ハデ�
 function refreshChapterUI() {
   const open2 = bossBest >= BOSS_DEFS.length, open3 = bossBest2 >= BOSS_DEFS2.length, open4 = bossBest3 >= BOSS_DEFS3.length, open5 = bossBest4 >= BOSS_DEFS4.length;
   if (!open2 || (chapter === 3 && !open3) || (chapter === 4 && !open4) || (chapter === PILOT && !open5)) chapter = 1;
+  refreshContinue('continue-title');
   // STORY / PILOT first (once PILOT MODE is open); the chapter row only belongs to STORY
   document.getElementById('t-mode').hidden = !open5;
   for (const b of document.querySelectorAll('#t-mode [data-mode]')) b.classList.toggle('on', (b.dataset.mode === 'pilot') === (chapter === PILOT));
@@ -6674,7 +6737,8 @@ function refreshChapterUI() {
   document.querySelector('#t-chapter [data-ch="3"]').hidden = !open3;
   document.querySelector('#t-chapter [data-ch="4"]').hidden = !open4;
   for (const b of document.querySelectorAll('#t-chapter [data-ch]')) b.classList.toggle('on', +b.dataset.ch === chapter);
-  setText(document.querySelector('.t-tag'), CH_TAG[chapter]);
+  const clean = chapter === 1 && localStorage.getItem('hd_bident_clean') === '1';
+  setText(document.querySelector('.t-tag'), clean ? '★ BIDENT  ·  NO CONTINUE CLEAR' : CH_TAG[chapter]);
   if (gstate === 'menu') Music.setTheme(chapter);   // the title plays the chosen chapter's theme
 }
 function setChapter(ch) {
@@ -6698,6 +6762,7 @@ for (const b of document.querySelectorAll('#t-mode [data-mode]')) onTap(b, () =>
 let resultAnim = null;
 const CLEAR_LINES = { 1: 'アイギスの分は、返したぞ。', 2: 'ばあちゃん、ただいま。', 3: '父さん。……帰ろう。', 4: '……ちゃんと、記録してくれたか？' };
 function fillResult() {
+  refreshContinue('continue-result');
   const s = Math.floor(score);
   const head = document.querySelector('#result-screen .r-head'), ht = runClear ? `CHAPTER ${['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'][runClear]} CLEAR` : 'GAME OVER';
   setText(head, ht); head.dataset.text = ht; head.classList.toggle('clear', !!runClear);
@@ -7055,8 +7120,8 @@ const CHAT = {
     { w: () => storyRuns >= 100 && storyRuns % 25 === 0, p: 20, l: [['P', () => `通算${storyRuns}回目の出撃。`], ['R', '何度だって飛ぶって言っただろ。']] },
     { w: () => hardcoreRun, p: 6, l: [['P', '全スキル停止を確認。正気ですか？'], ['R', '素の俺で十分だ。']] },
     { w: () => !hardcoreRun && equippedSkills.length === 0 && storyRuns > 3, l: [['P', 'スキル未装備です。'], ['R', '身軽な方が速い。'], ['P', 'そういう問題では……']] },
-    { ch: 1, w: () => bossDone() === 0 && hiScore >= 80, l: [['P', 'バイデント旗艦の反応は、120秒地点です。'], ['R', 'そこまで行けばいいんだな。']] },
-    { ch: 1, w: () => bossDone() === 1, l: [['R', 'あと一本。アケロンだ。'], ['P', '240秒地点です。集中して。']] },
+    { ch: 1, w: () => bossDone() === 0 && hiScore >= 30, l: [['P', 'バイデント旗艦の反応は、60秒地点です。'], ['R', 'そこまで行けばいいんだな。']] },
+    { ch: 1, w: () => bossDone() === 1, l: [['R', 'あと一本。アケロンだ。'], ['P', '150秒以降です。集中して。']] },
     { w: () => bossDone() >= 2, l: [['P', 'バイデント残党の掃討任務です。'], ['R', '残党でも許さない。'], ['P', 'その通りです。']] },
     { w: () => bossDone() >= 2, l: [['R', 'パイロット・レイ、出る。'], ['P', '……肩書きが気に入ったようですね。']] },
     { w: () => secCount() >= 5, l: [['P', '今日も隠し機能を探すのですか？'], ['R', '探してない。たまたま見つかるんだ。']] },
@@ -7203,7 +7268,7 @@ const CHAT = {
          { ch: 4, l: [['P', '前方に、泡の反応。……レテです。'], ['R', '覚えてる。全部な。']] },
          { ch: 1, w: () => bossDone() === 0, l: [['P', '大型艦の反応が近づいています。'], ['R', '……来るなら来い。']] },
          [['P', '90秒。集中力、維持してください。'], ['R', '維持どころか上がってる。']]],
-  m180: [[['R', '3分……翼がしびれてきた。'], ['P', 'あと少しです。たぶん。']], { ch: 1, w: () => bossNext === 1, l: [['P', '3分経過。'], ['R', 'アケロンまで、あと1分か。']] },
+  m180: [[['R', '3分……翼がしびれてきた。'], ['P', 'あと少しです。たぶん。']],
          { ch: 2, w: () => bossNext === 2, l: [['P', '3分経過。カロンの反応、消失。'], ['R', 'みんな……無事でいてくれ。']] },
          { ch: 3, w: () => bossNext === 2, l: [['P', '3分経過。……門が、見えてきました。'], ['R', 'あの向こうに、父さんが。']] },
          { ch: 4, w: () => bossNext === 2, l: [['P', '3分経過。……夜の盾が、見えてきました。'], ['R', '……照らしてやる。']] }],
@@ -7943,18 +8008,18 @@ function requestStart() {
 }
 
 // ══ Boss battles ══════════════════════════════════════════════════════════════
-// BIDENT's two prongs: STYX (brute) at 120 s of flight, ACHERON (strategist)
-// at 240 s. Walls and regular enemies pause while a flagship holds the right
+// BIDENT's two prongs: STYX (brute) at 60 s of flight, ACHERON (strategist)
+// at 150 s. Walls and regular enemies pause while a flagship holds the right
 // side of the screen. Anyone can win: collect energy cores (3 = AEGIS CANNON
 // auto-fires) and PULSE-reflect the big plasma orbs; shot skills chip in.
-const BOSS_AT = [120, 240];                       // seconds of flight
+const BOSS_AT = [60, 150];                       // seconds of flight
 const BOSS_DEFS = [
   { id: 'styx', name: 'STYX', title: 'バイデント 第一の穂先', color: 0xff3048, css: '#ff3048', hull: 0x2a0a12,
-    cannon: 20, reflect: 9, bullet: 0.6, rail: 3, xp: 150,
-    cycle: ['cores', 'fan', 'plasma', 'laser', 'cores', 'fan', 'laser', 'plasma'], every: 100, rageEvery: 75 },
+    cannon: 34, reflect: 17, bullet: 0.6, rail: 3, xp: 150,
+    cycle: ['cores', 'fan', 'plasma', 'laser', 'cores', 'fan', 'laser', 'plasma'], every: 150, rageEvery: 114 },
   { id: 'acheron', name: 'ACHERON', title: 'バイデント 第二の穂先', color: 0x9a6cff, css: '#9a6cff', hull: 0x160c2a,
-    cannon: 14, reflect: 7, bullet: 0.45, rail: 2.5, xp: 300,
-    cycle: ['cores', 'gates', 'plasma', 'sweep', 'cores', 'mines', 'laser', 'gates'], every: 105, rageEvery: 80 },
+    cannon: 20, reflect: 7, bullet: 0.45, rail: 2.5, xp: 300,
+    cycle: ['cores', 'gates', 'plasma', 'sweep', 'cores', 'mines', 'laser', 'gates'], every: 126, rageEvery: 102 },
 ];
 // CHAPTER 2 (unlocked by beating ACHERON): HADES's hound, the ferryman, and CERBERUS — three heads
 // broken one by one (flame → ice → darkness). Bosses at 90 / 180 / 270 s.
@@ -8289,11 +8354,20 @@ function buildBossShip(def, second) {
 
 // ── Lifecycle ──
 function startBoss(idx) {
+  if (chapter === 1) {
+    saveCheckpoint(idx ? 3 : 1);
+    // No leftover obstacles while reading the flagship introduction.
+    for (const w of walls) removeWallMesh(w);
+    for (const e of enemies) removeEnemyMesh(e);
+    for (const o of orbs) removeOrbMesh(o);
+    walls = []; enemies = []; orbs = []; lastGapCentre = VH / 2;
+  }
   const def = chBossDefs()[idx];
   boss = { idx, def, hp: 100, state: 'intro', t: 0, x: VW + 260, y: VH / 2, patT: 60, pi: 0,
            rage: false, charge: 0, flash: 0, said: {}, mesh: buildBossShip(def, idx === 1),
            stage: 0, cycle: def.stages ? def.stages[0].cycle : def.cycle, broken: {}, queue: [] };
   bossLasers = [];
+  track(`🚩 遭遇：${def.name}`);
   showBossBanner(def);
   Music.setSection('boss');
   sfx.warning();
@@ -8302,6 +8376,10 @@ function startBoss(idx) {
   boss.again = (met[def.id] || 0) > 0 || chBossBest() > idx;
   met[def.id] = (met[def.id] || 0) + 1;
   try { localStorage.setItem('hd_boss_met', JSON.stringify(met)); } catch (e) {}
+  if (chapter === 1 && idx === 0 && !hardcoreRun && !bossBest && !localStorage.getItem('hd_styx_lesson')) {
+    boss.lesson = 'cores';
+    boss.lessonT = 0;
+  }
   const BL = BOSS_LINES[def.id];
   commSay(boss.again ? pick(BL.again) : BL.intro);
 }
@@ -8317,6 +8395,7 @@ function cleanupBoss() {
 }
 function bossHit(dmg, x, y) {
   if (!boss || boss.state !== 'fight') return;
+  if (boss.lesson && dmg !== boss.def.cannon && dmg !== boss.def.reflect) return;
   boss.hp = Math.max(0, boss.hp - dmg);
   boss.flash = 1;
   spawnSparks(x ?? boss.x - 60, y ?? boss.y, Math.min(24, 4 + dmg * 1.5), { vMin: 2, vMax: 8, color: [0, 15, 40] });
@@ -8357,6 +8436,10 @@ function breakHead(side) {
   bossLasers = []; boss.queue = [];
 }
 function bossDefeat() {
+  if (chapter === 1) {
+    for (const w of walls) removeWallMesh(w);
+    walls = [];
+  }
   boss.state = 'dying'; boss.t = 0; boss.queue = [];
   for (const e of enemies) if (e.boss) killEnemy(e, 'boss');
   sweepDeadEnemies();
@@ -8389,10 +8472,47 @@ function bossShot(x, y, ang, speed, type = 'b') {
                  type, spin: 0, life: 700, boss: true });
 }
 function addLaser(y, h, warn, delay = 0) {
+  if (chapter === 1) warn += 20;
   bossLasers.push({ y: Math.max(h / 2, Math.min(VH - h / 2, y)), h, warn, delay, fire: 34, t: 0 });
+}
+// A single readable lane, with enough time to adjust altitude between pickups.
+function sendCore(y, training = false) {
+  orbs.push({ x: boss.x - 150, y, value: 0, core: true, training, t: 0, vx: -3.5 });
+}
+const coreLane = y => Math.max(65, Math.min(VH - 65, y));
+function styxLesson(dt) {
+  const b = boss;
+  b.lessonT += dt;
+  if (b.lesson === 'cores') {
+    // Each core has a visible approach. The final three home in to prevent a dead end.
+    if (b.charge >= 3) {
+      b.lesson = 'cannon'; b.lessonT = 0;
+      orbs = orbs.filter(o => { if (!o.training) return true; removeOrbMesh(o); return false; });
+      fireCannon();
+    } else if (b.lessonT >= (b.sent || 0) * 60 && (b.sent || 0) < 6) {
+      b.sent = (b.sent || 0) + 1;
+      sendCore(coreLane(P.y), true);
+    }
+  } else if (b.lesson === 'cannon' && b.lessonT > 85) {
+    b.lesson = 'reflect'; b.lessonT = 0;
+    bossShot(P.x + 320, P.y, Math.PI, 2.8, 'p');
+    enemies[enemies.length - 1].practice = true;
+  } else if (b.lesson === 'reflect' && (b.lessonT > 340 || !enemies.some(e => e.practice))) {
+    b.lesson = null;
+    localStorage.setItem('hd_styx_lesson', '1');
+    b.patT = 60;
+    pulseCooldown = 0;
+  }
 }
 const PATTERNS = {
   cores() {
+    if (chapter === 1) {
+      const center = coreLane(P.y), dir = center > VH / 2 ? -1 : 1;
+      sendCore(center);
+      bossLater(54, () => sendCore(coreLane(center + dir * 30)));
+      bossLater(108, () => sendCore(coreLane(center + dir * 60)));
+      return;
+    }
     const n = boss.rage ? 3 : 2;
     for (let i = 0; i < n; i++) {
       const y = 60 + Math.random() * (VH - 120);
@@ -8424,6 +8544,13 @@ const PATTERNS = {
     }
   },
   sweep() {
+    if (chapter === 1) {
+      // Teach the sweep with a stable central escape lane and a pause before the next wave.
+      const ys = [40, 139, 311, 410];
+      if (Math.random() < 0.5) ys.reverse();
+      ys.forEach((y, i) => addLaser(y, 48, boss.rage ? 56 : 68, i * 26));
+      return;
+    }
     const dir = Math.random() < 0.5 ? 1 : -1, n = 4, h = 56;
     for (let i = 0; i < n; i++) {
       const y = dir > 0 ? 40 + i * 100 : VH - 40 - i * 100;
@@ -8673,7 +8800,7 @@ function fireCannon() {
 
 // ── Per-frame (called from update while playing) ──
 function bossTick(dt) {
-  const runT = frame / 60;
+  const runT = frame / 60 + encounterOffset;
   const AT = chBossAt();
   if (!boss && bossNext < AT.length && runT >= AT[bossNext]) { startBoss(bossNext); bossNext++; }
   if (!boss) return;
@@ -8696,12 +8823,19 @@ function bossTick(dt) {
     return;
   }
   boss.y = VH / 2 + bob;
+  if (boss.lesson) {
+    styxLesson(dt);
+    if (boss.lesson !== 'reflect') return;
+  }
   // pattern scheduler
-  boss.patT -= dt;
+  if (!boss.lesson) boss.patT -= dt;
   if (boss.patT <= 0) {
     const name = boss.cycle[boss.pi++ % boss.cycle.length];
     PATTERNS[name]();
-    boss.patT = boss.rage ? boss.def.rageEvery : boss.def.every;
+    if (chapter === 1) boss.sweeping = name === 'sweep';
+    boss.patT = (boss.rage ? boss.def.rageEvery : boss.def.every) * (FLIGHT_LIMITS[chapter]?.bossTempo ?? 1);
+    if (chapter === 1 && name === 'sweep') boss.patT = 210;
+    if (chapter === 1 && name === 'cores' && boss.idx === 1) boss.patT = 156;
   }
   if (boss.def.stages && boss.def.stages[boss.stage].allies) allyTick(dt);
   if (!boss) return;
@@ -8738,9 +8872,19 @@ function finishBoss() {
   else if (chapter === 2) { if (idx + 1 > bossBest2) { bossBest2 = idx + 1; localStorage.setItem('hd_boss2', String(bossBest2)); } }
   else if (idx + 1 > bossBest) { bossBest = idx + 1; localStorage.setItem('hd_boss', String(bossBest)); }
   cleanupBoss();
-  if (hasSkill('nano_frame')) healHull(hullMax, 'NANO');
+  if (chapter === 1 && idx === 0) {
+    saveCheckpoint(2);
+    healHull(hullMax, 'FULL REPAIR');
+    pulseCooldown = 0;
+    for (const o of orbs) removeOrbMesh(o);
+    orbs = [];
+  } else if (hasSkill('nano_frame')) healHull(hullMax, 'NANO');
   Music.setSection('p' + (curPhase + 1));
-  if (chapter === 1 && idx === BOSS_DEFS.length - 1) { loadPart2Models(); Epilogue.play(); }
+  if (chapter === 1 && idx === BOSS_DEFS.length - 1) {
+    saveCheckpoint(0);
+    if (!encounterOffset) localStorage.setItem('hd_bident_clean', '1');
+    loadPart2Models(); Epilogue.play();
+  }
   if (chapter === 2 && idx === 1 && firstClear) Confession.play({ live: true });
   if (chapter === 2 && idx === BOSS_DEFS2.length - 1) { loadPart3Models(); Epilogue2.play({ live: true }); }
   if (chapter === 3 && idx === 1 && firstClear) Dream.play({ live: true });
@@ -8828,6 +8972,14 @@ function syncBossHUD() {
   setText(document.getElementById('bb-title'), boss.def.stages ? `${boss.def.title} — ${boss.def.stages[boss.stage].label}` : boss.def.title);
   document.getElementById('bb-fill').style.width = boss.hp.toFixed(1) + '%';
   bossBarEl.classList.toggle('rage', boss.rage);
+  const guide = boss.lesson === 'cores' ? '水色のコアを3つ集めよう' :
+    boss.lesson === 'cannon' ? '主砲、自動発射！' :
+    boss.lesson === 'reflect' ? (enemies.some(e => e.practice && e.assisted) ? 'パラスが反射を支援！' :
+      enemies.some(e => e.practice && e.reflected) ? '反射成功！' :
+      enemies.some(e => e.practice && e.ready) ? '今！ PULSE で反射' : '大型弾が近づくまで待とう') :
+    chapter === 1 && bossLasers.length && boss.sweeping ? '連続レーザー · 中央へ' :
+    chapter === 1 ? 'コア3つで主砲発射' : 'AEGIS CANNON';
+  setText(document.getElementById('bb-guide'), guide);
   setText(document.getElementById('bb-pips'), '◆'.repeat(boss.charge) + '◇'.repeat(3 - boss.charge));
 }
 function showBossBanner(def) {
