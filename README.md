@@ -11,7 +11,7 @@ Three.js + WebGL で描画する、タップひとつで遊べる横スクロー
 - **やり込み**：パイロットレベル（最大 Lv80）、42 スキルのツリー、装備枠、HULL（耐久）、シナジー、スキン、9 つの隠し要素
 - **3D モデル**（glTF）と、プレイに合わせて変化する **手続き合成の BGM**
 
-[![Play](https://img.shields.io/badge/play-online-00e8ff?style=flat-square)](https://junia2009.github.io/hover-dodge/) ![Version](https://img.shields.io/badge/version-3.6.8-aa44ff?style=flat-square)
+[![Play](https://img.shields.io/badge/play-online-00e8ff?style=flat-square)](https://junia2009.github.io/hover-dodge/) ![Version](https://img.shields.io/badge/version-3.7.0-aa44ff?style=flat-square)
 
 ---
 
@@ -36,8 +36,11 @@ Three.js + WebGL で描画する、タップひとつで遊べる横スクロー
 
 ### CHAPTER Ⅰ「BIDENT」
 - **プロローグ**（初回 START 時）：星空の丘 → 襲撃 → 瓦礫の中の古い機体とパラス → 点火、離陸
-- 飛行 **120 秒で STYX**（力押しの第一の穂先）、**240 秒で ACHERON**（アイギス襲撃の立案者）
-- ACHERON 撃破で 3D エピローグ（沈む旗艦 → 帰還 → 夜明けの丘 → 日の出と「BIDENT FALLS」）→ スタッフロール → 称号 **AEGIS PILOT** → そのままランを続行
+- 飛行 **60 秒で STYX**（力押しの第一の穂先）、**150 秒以降に ACHERON**（アイギス襲撃の立案者）
+- 通常の第1章は耐久＋2。初めての STYX 戦ではコア回収、主砲の自動発射、PULSE 反射を順に練習できる。STYX 撃破で耐久が全回復。
+- ボス到達時と STYX 撃破時に、この端末に進行を自動保存。タイトルまたはリザルトの **CONTINUE**（C キー）で、到達済みの最も先の地点から再開。後半から再開した場合は45秒後に ACHERON が出現する。スコア・獲得XPは再開時にゼロから計測。START / RETRY は章の最初から。
+- ACHERON 撃破で再開地点を解除。ノーコンティニューで撃破すると第1章のタイトルに達成表示が残る。HARDCORE は耐久1、再開なし。
+- ACHERON 撃破で 3D エピローグ（沈む旗艦 → 帰還 → 夜明けの丘 → 日の出と「BIDENT FALLS」）→ スタッフロール → 称号 **AEGIS PILOT** → リザルト
 
 ### CHAPTER Ⅱ「CERBERUS」（ACHERON 撃破で解放）
 - タイトルに **CHAPTER Ⅰ / Ⅱ** の切り替えが出現。BIDENT FALLS の数週間後、冥王 **ハデス** の影を追う
@@ -489,6 +492,7 @@ hover-dodge/
 
 | Version | 内容 |
 | :---: | --- |
+| **3.7.0**  | 第1章のボス出現を60秒・150秒に変更。実践ガイド、途中再開、全回復、ノーコンティニュー達成表示を追加。第1〜3章の飛行とボス攻撃間隔を段階調整。ボス遭遇・敗北の集計を追加。 |
 | **3.6.8**  | 検索・共有向けの情報：タイトルに「ホバードッジ」と説明を追加、meta description・canonical・OGP（`og.jpg`）・構造化データ（VideoGame）・`sitemap.xml`、Google Search Console の所有権確認タグ |
 | **3.6.7**  | 録画用モード `?rec`（紹介動画の素材撮り用）：カットシーンの台詞欄・SKIP・カーソルを隠し、第一章の序章を一定テンポ（1.2 秒＋0.04 秒×文字数）で自動送り。アクセス解析にも送らない |
 | **3.6.6**  | アクセス解析の記録名を日本語＋絵文字に（🎮 ゲームを開いた／🚀 出撃：第一章／⭐ 初撃破：STYX（第一章）／🏆 クリア／💥 撃墜：最終章 PHASE 3）。ページ表示は 1 行にまとめる |
